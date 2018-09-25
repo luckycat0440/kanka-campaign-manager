@@ -29,10 +29,14 @@
                         <tbody><tr>
                             <th class="avatar"><br /></th>
                             <th>{{ trans('characters.fields.name') }}</th>
+                            @if ($campaign->enabled('families'))
                             <th>{{ trans('characters.fields.family') }}</th>
+                            @endif
                             <th>{{ trans('crud.fields.location') }}</th>
                             <th>{{ trans('characters.fields.age') }}</th>
+                            @if ($campaign->enabled('races'))
                             <th>{{ trans('characters.fields.race') }}</th>
+                            @endif
                             <th>&nbsp;</th>
                         </tr>
                         @foreach ($r as $character)
@@ -43,16 +47,24 @@
                                 <td>
                                     <a href="{{ route('characters.show', $character->id) }}" data-toggle="tooltip" title="{{ $character->tooltip() }}">{{ $character->name }}</a>
                                 </td>
+                                @if ($campaign->enabled('family'))
                                 <td>
                                     @if ($character->family)
                                         <a href="{{ route('families.show', $character->family_id) }}" data-toggle="tooltip" title="{{ $character->family->tooltip() }}">{{ $character->family->name }}</a>
                                     @endif
                                 </td>
+                                @endif
                                 <td>
                                     <a href="{{ route('locations.show', $character->location_id) }}" data-toggle="tooltip" title="{{ $character->location->tooltip() }}">{{ $character->location->name }}</a>
                                 </td>
                                 <td>{{ $character->age }}</td>
-                                <td>{{ $character->race }}</td>
+                                @if ($campaign->enabled('races'))
+                                    <td>
+                                        @if ($character->race)
+                                            <a href="{{ route('races.show', $character->race_id) }}" data-toggle="tooltip" title="{{ $character->race->tooltip() }}">{{ $character->race->name }}</a>
+                                        @endif
+                                    </td>
+                                @endif
                                 <td class="text-right">
                                     <a href="{{ route('characters.show', ['id' => $character->id]) }}" class="btn btn-xs btn-primary">
                                         <i class="fa fa-eye" aria-hidden="true"></i> {{ trans('crud.view') }}
