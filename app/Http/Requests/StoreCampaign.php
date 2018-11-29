@@ -26,7 +26,9 @@ class StoreCampaign extends FormRequest
         return [
             'name' => 'required|string|min:4',
             'image' => 'image|mimes:jpeg,png,jpg,gif|max:' . auth()->user()->maxUploadSize(),
+            'header_image' => 'image|mimes:jpeg,png,jpg,gif|max:' . auth()->user()->maxUploadSize(),
             'locale' => 'string',
+            'system' => 'nullable|string',
         ];
     }
 }
