@@ -31,9 +31,9 @@ class AddOrganisationParentOrg extends Migration
     public function down()
     {
         Schema::table('locations', function (Blueprint $table) {
-            $table->dropIndex(['lft', 'rgt', 'organisation_id']);
-            $table->dropColumn('lft');
-            $table->dropColumn('rgt');
+            $table->dropIndex(['_lft', '_rgt', 'organisation_id']);
+            $table->dropColumn('_lft');
+            $table->dropColumn('_rgt');
             $table->dropColumn('organisation_id');
         });
     }
