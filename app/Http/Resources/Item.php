@@ -16,6 +16,7 @@ class Item extends EntityResource
     {
         return $this->entity([
             'type' => $this->type,
+            'price' => $this->price
         ]);
     }
 }
