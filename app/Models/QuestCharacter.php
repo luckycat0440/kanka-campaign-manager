@@ -4,6 +4,14 @@ namespace App\Models;
 
 use App\Traits\VisibleTrait;
 
+/**
+ * Class QuestCharacter
+ * @package App\Models
+ * @property integer $character_id
+ * @property Character $character
+ * @property string $description
+ * @property string $role
+ */
 class QuestCharacter extends MiscModel
 {
     /**
@@ -26,7 +34,13 @@ class QuestCharacter extends MiscModel
     /**
      * @var array
      */
-    protected $fillable = ['quest_id', 'character_id', 'description', 'is_private'];
+    protected $fillable = [
+        'quest_id',
+        'character_id',
+        'description',
+        'role',
+        'is_private'
+    ];
 
     /**
      * @return \Illuminate\Database\Eloquent\Relations\BelongsTo
