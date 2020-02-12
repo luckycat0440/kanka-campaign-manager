@@ -2,10 +2,6 @@
 
 namespace App\Datagrids\Filters;
 
-
-use App\Models\Location;
-use App\Models\Tag;
-
 class CalendarFilter extends DatagridFilter
 {
     /**
