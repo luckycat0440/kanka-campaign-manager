@@ -1,40 +1,10 @@
-<?php
-/**
- * @var \App\Models\Family $model
- * @var \App\Models\Character $member
- */
-$filters = [];
-$allMembers = true;
-if (!request()->has('all_members')) {
-    $filters['family_id'] = $model->id;
-    $allMembers = false;
-}
-
-if (!$allMembers) {
-    $r = $model->members();
-} else {
-    $r = $model->allMembers();
-}
-$r = $r->with(['race', 'location'])->simpleSort(\App\Datagrids\Sorters\FamilyCharacterSorter::class)->orderBy('name')->paginate();
-?>
+<?php /** @var \App\Models\Family $model */?>
 <div class="box box-solid">
-    <div class="box-header with-border">
-        <h3 class="box-title">
-            {{ trans('families.show.tabs.members') }}
-        </h3>
-        <div class="box-tools pull-right">
-            @if (!$allMembers)
-                <a href="{{ route('families.show', [$model, 'all_members' => true]) }}" class="btn btn-default btn-sm">
-                    <i class="fa fa-filter"></i> {{ __('crud.filters.all') }} ({{ $model->allMembers()->count() }})
-                </a>
-            @else
-                <a href="{{ route('families.show', [$model]) }}" class="btn btn-default btn-sm">
-                    <i class="fa fa-filter"></i> {{ __('crud.filters.direct') }} ({{ $model->members()->count() }})
-                </a>
-            @endif
-        </div>
-    </div>
     <div class="box-body">
+        <h2 class="page-header with-border">
+            {{ trans('families.show.tabs.members') }}
+        </h2>
+
         <p class="help-block">{{ trans('families.members.helpers.direct_members') }}</p>
 
         @include('cruds.datagrids.sorters.simple-sorter')
@@ -43,7 +13,6 @@ $r = $r->with(['race', 'location'])->simpleSort(\App\Datagrids\Sorters\FamilyCha
             <thead><tr>
                 <th class="avatar"><br></th>
                 <th>{{ trans('characters.fields.name') }}</th>
-                @if($allMembers)<th>{{ __('characters.fields.family') }}</th>@endif
                 @if ($campaign->enabled('locations'))
                     <th>{{ trans('characters.fields.location') }}</th>
                 @endif
@@ -54,16 +23,15 @@ $r = $r->with(['race', 'location'])->simpleSort(\App\Datagrids\Sorters\FamilyCha
                 <th>{{ trans('characters.fields.is_dead') }}</th>
             </tr></thead>
             <tbody>
-            @foreach ($r as $member)
+            <?php $r = $model->members()->with(['race', 'location'])->simpleSort($datagridSorter)->paginate();?>
+            @foreach ($r->sortBy('character.name') as $member)
                 <tr>
                     <td>
                         <a class="entity-image" style="background-image: url('{{ $member->getImageUrl(40) }}');" title="{{ $member->name }}" href="{{ route('characters.show', $member->id) }}"></a>
                     </td>
                     <td>
-                        {!! $member->tooltipedLink() !!}<br />
-                        <i>{{ $member->title }}</i>
+                        {!! $member->tooltipedLink() !!}
                     </td>
-                    @if($allMembers)<td>{!! $member->family->tooltipedLink() !!}</td>@endif
                     @if ($campaign->enabled('locations'))
                         <td>
                             @if ($member->location)
@@ -85,6 +53,6 @@ $r = $r->with(['race', 'location'])->simpleSort(\App\Datagrids\Sorters\FamilyCha
             </tbody>
         </table>
 
-        {{ $r->appends('all_members', request()->get('all_members'))->links() }}
+        {{ $r->links() }}
     </div>
 </div>
