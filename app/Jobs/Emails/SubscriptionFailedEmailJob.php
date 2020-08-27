@@ -6,6 +6,7 @@ namespace App\Jobs\Emails;
 
 use App\Mail\Subscription\Admin\FailedSubscriptionMail;
 use App\Mail\Subscription\User\FailedUserSubscriptionMail;
+use App\Notifications\Header;
 use App\User;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
@@ -46,6 +47,12 @@ class SubscriptionFailedEmailJob implements ShouldQueue
             Log::warning('Subscription Failed Email Job: unknown user id', ['userId' => $this->userId]);
             return;
         }
+
+        $user->notify(new Header(
+            'subscriptions.failed',
+            'far fa-credit-card',
+            'red'
+        ));
 
         // Send an email to the admins
         Mail::to('hello@kanka.io')
