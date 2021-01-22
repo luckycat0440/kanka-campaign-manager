@@ -48,13 +48,11 @@ class CampaignExport implements ShouldQueue
      * CampaignExport constructor.
      * @param Campaign $campaign
      * @param User $user
-     * @param EntityService $entityService
      */
-    public function __construct(Campaign $campaign, User $user, EntityService $entityService)
+    public function __construct(Campaign $campaign, User $user)
     {
         $this->campaign = $campaign;
         $this->user = $user;
-        $this->entity = $entityService;
     }
 
     /**
@@ -63,6 +61,8 @@ class CampaignExport implements ShouldQueue
      */
     public function handle()
     {
+        $this->entity = app()->make(EntityService::class);
+
         // If the campaign already has a backup, remove it.
         if (!empty($this->campaign->export_path)) {
             Storage::delete($this->campaign->export_path);
@@ -90,15 +90,6 @@ class CampaignExport implements ShouldQueue
                     $property = Str::camel($entity);
                     foreach ($this->campaign->$property()->with('entity')->get() as $model) {
                         $zip->addFromString($entity . '/' . Str::slug($model->name) . '.json', $model->export());
-                        if (!empty($model->image) && Storage::exists($model->image)) {
-                            $zip->addFromString($model->image, Storage::get($model->image));
-                        }
-
-                        // Locations have maps
-                        if ($model->getEntityType() == 'location' && !empty($model->map)
-                            && Storage::exists($model->map)) {
-                            $zip->addFromString($model->map, Storage::get($model->map));
-                        }
                     }
                 } catch (Exception $e) {
                     $zip->close();
