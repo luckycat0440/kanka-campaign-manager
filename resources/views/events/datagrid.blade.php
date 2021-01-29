@@ -18,6 +18,15 @@
             'visible' => $campaign->enabled('locations'),
         ],
         [
+            'label' => trans('events.fields.event'),
+            'field' => 'event.name',
+            'render' => function($model) {
+                if ($model->event) {
+                    return $model->event->entity->tooltipedLink();
+                }
+            }
+        ],
+        [
             'type' => 'is_private',
         ]
     ],
