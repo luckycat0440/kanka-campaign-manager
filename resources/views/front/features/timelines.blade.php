@@ -17,29 +17,46 @@
         </div>
     </header>
 
-    <section class="features" id="features-gm">
+    <section class="features" id="feature-timeline">
         <div class="containe text-center">
             <div class="row">
                 <div class="col-lg-8 offset-lg-2">
                     <div class="container-fluid text-justify">
                         <p>{{ __('front/features/timelines.first') }}</p>
 
-                        <div style="padding: 70px 0; border: 5px solid black; border-radius: 15px;" class="text-center mb-2">
-                            IMAGE
-                        </div>
+                        <img src="/images/features/timelines_standard.png" alt="Kanka timeline" class="m-2" style="max-width: 100%" />
 
                         <p>{{ __('front/features/timelines.second') }}</p>
                         <p>{{ __('front/features/timelines.third') }}</p>
-
-                        <div style="padding: 70px 0; border: 5px solid black; border-radius: 15px;" class="text-center mb-2">
-                            IMAGE
-                        </div>
 
 
                         <p>{!! __('front/features/timelines.fourth', [
     'boosted_campaigns' => link_to_route('front.features', __('crud.boosted_campaigns'), '#boost')
 ]) !!}</p>
+
+
+                        <img src="/images/features/timelines_boosted.png" alt="Kanka timeline boosted" class="m-2" style="max-width: 100%" />
+
                     </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="features" id="next-feature">
+        <div class="container text-center">
+
+            <h1 class="mb-5">{{ __('front/features.other_features') }}</h1>
+
+            <div class="row">
+                <div class="col-lg-4">
+                    @include('front.features._permissions')
+                </div>
+                <div class="col-lg-4">
+                    @include('front.features._calendars')
+                </div>
+                <div class="col-lg-4">
+                    @include('front.features._secrets')
                 </div>
             </div>
         </div>
