@@ -16,7 +16,7 @@ $isAdmin = Auth::user()->isAdmin();
 ])
 
 @section('fullpage-form')
-    {!! Form::open(['url' => route('entities.attributes.saveMany', ['entity' => $entity]), 'method' => 'POST', 'data-shortcut' => 1, 'class' => 'entity-form']) !!}
+    {!! Form::open(['url' => route('entities.attributes.save', ['entity' => $entity]), 'method' => 'POST', 'data-shortcut' => 1, 'class' => 'entity-form']) !!}
 @endsection
 
 @section('content')
