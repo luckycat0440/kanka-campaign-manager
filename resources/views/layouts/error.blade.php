@@ -5,7 +5,7 @@
 
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-    <meta name="description" content="{{ trans('front.meta.description') }}">
+    <meta name="description" content="{{ __('front.meta.description') }}">
     <meta name="author" content="{{ config('app.name') }}">
 
     <meta property="og:title" content="{{ $title ?? __('front.meta.title') }} - {{ config('app.name') }}" />
@@ -36,7 +36,7 @@
     <div class="container">
         <a class="navbar-brand" href="/">{{ config('app.name', 'Laravel') }}</a>
         <button class="navbar-toggler navbar-toggler-right" type="button" data-toggle="collapse" data-target="#navbarResponsive" aria-controls="navbarResponsive" aria-expanded="false" aria-label="Toggle navigation">
-            {{ trans('front.menu.title') }}
+            {{ __('front.menu.title') }}
             <i class="fa fa-bars"></i>
         </button>
     </div>
@@ -47,9 +47,9 @@
         <div class="row h-100">
             <div class="col-lg-7 my-auto">
                 <div class="header-content mx-auto">
-                    <h1 class="mb-5" id="{{ $error }}">{{ trans('errors.' . $error . '.title') }}</h1>
-                    @if (is_array(trans('errors.' . $error . '.body')))
-                        @foreach (trans('errors.' . $error . '.body') as $text)
+                    <h1 class="mb-5" id="{{ $error }}">{{ __('errors.' . $error . '.title') }}</h1>
+                    @if (is_array(__('errors.' . $error . '.body')))
+                        @foreach (__('errors.' . $error . '.body') as $text)
                             <p class="mb-5">{{ $text }}</p>
                         @endforeach
 
@@ -57,11 +57,11 @@
 {{--                                <p class="text-warning">This downtime will last until roughly 09:00 AM UTC as we fix some issues with the servers.</p>--}}
                         @endif
                     @else
-                    <p class="mb-5">{{ trans('errors.' . $error . '.body') }}</p>
+                    <p class="mb-5">{{ __('errors.' . $error . '.body') }}</p>
                     @endif
 
 
-                    <p>{!! trans('errors.footer', ['discord' => link_to(config('social.discord'), 'Discord')]) !!}</p>
+                    <p>{!! __('errors.footer', ['discord' => link_to(config('social.discord'), 'Discord')]) !!}</p>
 
                     <p><a href="/">{{ __('dashboard.setup.actions.back_to_dashboard') }}</a>.</p>
                 </div>
@@ -132,9 +132,9 @@
             },
             "theme": "classic",
             "content": {
-                "message": "{{ trans('front.cookie.message') }}",
-                "dismiss": "{{ trans('front.cookie.dismiss') }}",
-                "link": "{{ trans('front.cookie.link') }}"
+                "message": "{{ __('front.cookie.message') }}",
+                "dismiss": "{{ __('front.cookie.dismiss') }}",
+                "link": "{{ __('front.cookie.link') }}"
             }
         })});
 </script>
