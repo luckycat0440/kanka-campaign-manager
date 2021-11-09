@@ -44,7 +44,7 @@ $superboosted = $campaign->campaign()->boosted();
 @if(!isset($printing))
 @section('entity-header')
 @endif
-    <div class="row entity-header @if($campaign->campaign()->boosted() && $entity->hasHeaderImage($superboosted)) with-entity-header" style="background-image: url('{{ $entity->getHeaderUrl($superboosted) }}');@endif">
+    <div class="row entity-header @if (empty($imageUrl)) without-entity-image @endif @if($campaign->campaign()->boosted() && $entity->hasHeaderImage($superboosted)) with-entity-header"  style="background-image: url('{{ $entity->getHeaderUrl($superboosted) }}');@endif">
 
         @if ($imageUrl)
         <div class="col-md-2 entity-image-col">
