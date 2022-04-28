@@ -25,9 +25,6 @@ class Location extends Layout
             'type' => [
                 'key' => 'type',
                 'label' => 'characters.fields.type',
-                'render' => function ($model) {
-                    return $model->type;
-                },
             ],
             'location' => [
                 'key' => 'location.name',
