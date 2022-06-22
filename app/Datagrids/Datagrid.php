@@ -24,6 +24,9 @@ abstract class Datagrid
     /** @var bool */
     public $bulkPrint = true;
 
+    /** @var bool */
+    public $bulkTemplate = true;
+
     /**
      * Determine if the datagrid has bulk permissions.
      * @return bool
@@ -49,6 +52,15 @@ abstract class Datagrid
     public function hasBulkTransform(): bool
     {
         return $this->bulkTransform;
+    }
+
+    /**
+     * Determine if the datagrid has bulk transforming entities.
+     * @return bool
+     */
+    public function hasBulkTemplate(): bool
+    {
+        return $this->bulkTemplate;
     }
 
     /**
