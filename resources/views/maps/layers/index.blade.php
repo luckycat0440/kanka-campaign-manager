@@ -35,7 +35,7 @@
             'model' => $model,
             'breadcrumb' => [
                 ['url' => Breadcrumb::index('maps'), 'label' => __('entities.maps')],
-                null
+                __('maps.panels.layers')
             ]
         ])
         @include('maps._menu', ['active' => 'layers'])
