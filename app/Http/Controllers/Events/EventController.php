@@ -35,7 +35,10 @@ class EventController extends Controller
         $this->rows = $event
             ->descendants()
             ->sort(request()->only(['o', 'k']), ['name' => 'asc'])
-            ->with(['entity', 'entity.image', 'event', 'event.entity'])
+            ->with([
+                'entity', 'entity.image', 'entity.tags', 'entity.tags.entity',
+                'event', 'event.entity'
+            ])
             ->has('entity')
             ->filter($filters)
             ->paginate();
