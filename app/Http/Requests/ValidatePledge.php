@@ -25,7 +25,6 @@ class ValidatePledge extends FormRequest
     public function rules()
     {
         return [
-            'tier' => ['required', Rule::in(['Owlbear', 'Wyvern', 'Elemental']),]
         ];
     }
 }
