@@ -7,13 +7,13 @@ if (!$campaign->enabled('locations') || !$model->location || !$model->location->
 ?>
 <div class="entity-header-sub-element">
     <x-icon :class="\App\Facades\Module::duoIcon('location')" :title="__('crud.fields.parent')" />
-    @if ($model->location->location && $model->location->location->entity)
+    @if ($model->location->parent && $model->location->parent->entity)
         {!! __('crud.fields.locations', [
             'first' => \Illuminate\Support\Facades\Blade::renderComponent(
                 new \App\View\Components\EntityLink($model->location->entity, $campaign)
                 ),
             'second' => \Illuminate\Support\Facades\Blade::renderComponent(
-                new \App\View\Components\EntityLink($model->location->location->entity, $campaign)
+                new \App\View\Components\EntityLink($model->location->parent->entity, $campaign)
                 ),
         ]) !!}
     @else
