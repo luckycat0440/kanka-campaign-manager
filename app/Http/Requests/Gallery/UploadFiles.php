@@ -19,12 +19,10 @@ class UploadFiles extends FormRequest
 
     /**
      * Get the validation rules that apply to the request.
-     *
-     * @return array<string, \Illuminate\Contracts\Validation\ValidationRule|array<mixed>|string>
      */
     public function rules(): array
     {
-        $types = ['jpeg', 'jpg', 'gif', 'png', 'webp'];
+        $types = ['jpeg', 'jpg', 'gif', 'png', 'webp', 'woff2'];
         return [
             'files' => 'required|array',
             'files.*' => [
