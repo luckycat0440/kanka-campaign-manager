@@ -19,9 +19,8 @@ class EntityTagResource extends JsonResource
         $model = $this->resource;
 
         return [
-            'id' => $model->id,
-            'entity_id' => $model->entity_id,
-            'tag_id' => $model->tag_id,
+            'id' => $model->pivot->id,
+            'tag_id' => $model->id,
         ];
     }
 }
