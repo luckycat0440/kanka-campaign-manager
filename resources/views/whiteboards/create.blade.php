@@ -34,7 +34,7 @@
     <div id="whiteboard">
         <whiteboard
             :new="true"
-            api="{{ route('whiteboards.store', $campaign) }}"
+            save="{{ route('whiteboards.store', $campaign) }}"
             gallery="{{ route('gallery.browse', $campaign) }}"
             search="{{ route('search.live', $campaign) }}"
             i18n="{{ $translations }}"
