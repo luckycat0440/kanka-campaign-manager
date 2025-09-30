@@ -25,7 +25,15 @@ class SubscriptionEndService
     {
         $this->dispatch = $dispatch;
 
-        $this->logs[] = 'Sofort';
+        $this->endSoforts();
+        $this->endManuals();
+        $this->log();
+
+        return $this->count;
+    }
+
+    protected function endSoforts(): void
+    {
         $subscriptions = Subscription::with(['user', 'user.boosts', 'user.boosts.campaign'])
             ->where(function ($sub) {
                 $sub->where('stripe_id', 'like', 'sofort_%')
@@ -34,33 +42,42 @@ class SubscriptionEndService
             ->where('stripe_status', 'active')
             ->whereDate('ends_at', '<', Carbon::today()->toDateString())
             ->get();
-        $this->process($subscriptions);
+        if ($subscriptions->count() === 0) {
+            return;
+        }
+        $this->logs[] = 'Sofort';
+        foreach ($subscriptions as $subscription) {
+            $this->process($subscription);
+        }
+    }
 
+    protected function endManuals(): void
+    {
         // Now do the same thing for manual subs which ended on the current day, as manual subs end at midnight server time
-        $this->logs[] = 'Manual';
         $subscriptions = Subscription::with(['user', 'user.boosts', 'user.boosts.campaign'])
             ->where('stripe_id', 'like', 'manual_sub%')
             ->where('stripe_status', 'canceled')
+            ->whereNotLike('stripe_price', 'trial_%')
             ->whereDate('ends_at', '=', Carbon::today()->toDateString())
             ->get();
-        $this->process($subscriptions);
-
-        $this->log();
-
-        return $this->count;
+        if ($subscriptions->count() === 0) {
+            return;
+        }
+        $this->logs[] = 'Manual';
+        foreach ($subscriptions as $subscription) {
+            $this->process($subscription);
+        }
     }
 
-    protected function process($subscriptions): void
+    protected function process(Subscription $subscription): void
     {
-        foreach ($subscriptions as $sub) {
-            $this->logs[] = 'User ' . $sub->user->name . ' (' . $sub->user->id . '): ' . $sub->ends_at;
-            if ($this->dispatch) {
-                SubscriptionEndJob::dispatch($sub->user);
-                $sub->stripe_status = 'canceled';
-                $sub->save();
-            }
-            $this->count++;
+        $this->logs[] = 'User ' . $subscription->user->name . ' (' . $subscription->user->id . '): ' . $subscription->ends_at;
+        if ($this->dispatch) {
+            SubscriptionEndJob::dispatch($subscription->user);
+            $subscription->stripe_status = 'canceled';
+            $subscription->save();
         }
+        $this->count++;
     }
 
     /**
