@@ -1,7 +1,7 @@
 <x-ad section="leaderboard" :campaign="isset($campaign) ? $campaign : null">
     @php
-        $adId = uniqid('nitro-inline-');
-        $adIdMobile = uniqid('nitro-inline-mobile-');
+        $adId = 'nitro-inline' . (isset($postCount) ? '-' . $postCount : null);
+        $adIdMobile = 'nitro-inline-mobile' . (isset($postCount) ? '-' . $postCount : null);
     @endphp
     <div id="{{ $adId }}"></div>
 
